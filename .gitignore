@@ -1,0 +1,7 @@
+.env*
+!.env.example
+.1claw/
+.claude/
+CLAUDE.md
+AGENTS.md
+/vault-exec

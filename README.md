@@ -8,6 +8,15 @@
 vault-exec --map DB_URL=db/url --map API_TOKEN=api/token -- ./app
 ```
 
+## Why I built this
+
+_Build log #08._
+
+- **Goal:** Run any program with secrets from 1Claw in its environment only, with no .env file and nothing in my shell, and try a third stack: Go, with 1claw-go-sdk.
+- **Snag:** A path outside the agent's scope is refused by the token itself, before any policy runs, so there is no policy.denied event to look for.
+- **Fix:** Vault-exec fetches each mapped secret just in time and exits with code 1 before the app starts if any read fails.
+- **What I learned:** Fail closed: if one secret is missing, don't start the app half-configured.
+
 ## How 1Claw is used
 
 | 1Claw feature | Where | Endpoint / SDK call |
